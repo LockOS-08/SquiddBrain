@@ -5,7 +5,6 @@
 
 namespace tables {
 
-    // Knight: centralization and active outposts.
     inline int knight_table[64] = {
         -50,-40,-30,-30,-30,-30,-40,-50,
         -40,-20,  0,  5,  5,  0,-20,-40,
@@ -17,7 +16,6 @@ namespace tables {
         -50,-40,-30,-30,-30,-30,-40,-50
     };
 
-    // Pawn: advancement, central presence and useful pawn squares.
     inline int pawn_table[64] = {
         0,  0,  0,  0,  0,  0,  0,  0,
         10, 10, 10,-10,-10, 10, 10, 10,
@@ -29,7 +27,6 @@ namespace tables {
         0,  0,  0,  0,  0,  0,  0,  0
     };
 
-    // Bishop: long diagonals and central activity.
     inline int bishop_table[64] = {
         -20,-10,-10,-10,-10,-10,-10,-20,
         -10,  5,  0,  0,  0,  0,  5,-10,
@@ -41,7 +38,6 @@ namespace tables {
         -20,-10,-10,-10,-10,-10,-10,-20
     };
 
-    // Rook: open-file potential and seventh-rank activity.
     inline int rook_table[64] = {
         0,  0,  5, 10, 10,  5,  0,  0,
         5, 10, 10, 10, 10, 10, 10,  5,
@@ -53,7 +49,6 @@ namespace tables {
         0,  0,  5, 10, 10,  5,  0,  0
     };
 
-    // Queen: central activity, but discourage premature development.
     inline int queen_table[64] = {
         -20,-10,-10, -5, -5,-10,-10,-20,
         -10,  0,  0,  0,  0,  0,  0,-10,
