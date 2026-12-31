@@ -11,9 +11,9 @@ A beginners chess bot made in C++ using libchess library for cpp, shout out to C
 
 ### now let me tell you of its features!
 
-- ```a simple minimax move searching algorithm```
+- ```a simple alpha beta move searching algorithm```
 - ```easy to read code (somewhat)```
-- ```evaluation and move printing```
+- ```NNUE evaluation and move printing```
 - ```playable board in terminal```
 
 ### now i wont say how to install it cause who wants to install this?!
