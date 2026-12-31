@@ -1,8 +1,9 @@
-#include "Bitboard.h"
+#include "../libchess/Bitboard.h"
 #include "Position.h"
 #include "Evaluate.h"
 #include <iostream>
 #include "Search.h"
+#include "NNUE/Network.h"
 
 using namespace libchess;
 using namespace std;
@@ -11,6 +12,12 @@ int move();
 Position game("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
 
 int main () {
+    std::cout << "Network size: " << sizeof(Network) << " bytes\n";
+
+    if (!loadNetwork("../simple-40/quantised.bin")) {
+    std::cerr << "could not load quantised.bin\n";
+    return 1;
+    }
 
 
     MoveList moves = game.legal_move_list();
