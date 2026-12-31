@@ -7,10 +7,13 @@
 using namespace libchess;
 using namespace std;
 
-int minimax(Position& game, int depth);
+int alphaBeta(Position& game, int depth, int a, int b);
+
 
 Move searchM(Position& game) {
     bool white = game.side_to_move() == constants::WHITE;
+    int a = numeric_limits<int>::min();
+    int b = numeric_limits<int>::max();
 
     int best_score = white ? numeric_limits<int>::min()
                         : numeric_limits<int>::max();
@@ -24,7 +27,7 @@ for (Move move : moves) {
     game.make_move(move);
 
 
-    int score = minimax(game, 3);
+    int score = alphaBeta(game, 3, a, b);
     cout << move.to_str() << " = " << score << '\n';
 
     game.unmake_move();
@@ -41,7 +44,8 @@ for (Move move : moves) {
 return best_move;
 }
 
-int minimax(Position& game, int depth) {
+int alphaBeta(Position& game, int depth, int a, int b) {
+    
     bool white = game.side_to_move() == constants::WHITE;
 
         int best_score = white ? numeric_limits<int>::min()
@@ -55,16 +59,27 @@ int minimax(Position& game, int depth) {
 
         game.make_move(move);
 
-        int score = minimax(game, depth - 1);
+        int score = alphaBeta(game, depth - 1, a, b);
         game.unmake_move();
 
-            if ((white && score > best_score) ||
+        if ((white && score > best_score) ||
         (!white && score < best_score)) {
         best_score = score;
 
 }
+if (game.side_to_move() == constants::WHITE) {
+    a = std::max(a, best_score);
+}
+else {
+    b = std::min(b, best_score);
+}
+        if (a >= b) {
+            break;
+        }
 }
     return best_score;
 }
+
+
 
 #endif
